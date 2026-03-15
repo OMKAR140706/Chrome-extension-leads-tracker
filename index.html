@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <input type="text" id="input-el">
+    <button id="input-btn" >SAVE INPUT</button>
+    <button id="tab-btn">SAVE TAB</button>
+    <button id="delete-btn">DELETE ALL</button>
+    <ul id="ul-el"></ul>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+<!--
+create an input element with type=text and id=input-el
+create a save input button with id=input-btn 
+give css to the input field and the button
+log out button clicked whn the user clicks on save button
+create two variables myleads->should be assigned an empty array and  inputEl should be assigned text input field
+now we get introduced to const, use const for input field. but why do we actually need const, it makes it even more difficult for us as we cant reassign const. itjust helps the reader know that this value wont change in the future
+push a value www.myleads.com to the myleads array using the push function you learned.\
+now Push the value from inputEl to the myleads array.instead of hard coded value www.awesomeLead.com. we will use .value property to get value from input field 
+log out the items in the myleads array using a for loop
+
+1.create a unordered list element with id="ul-el"
+2.grab the unordered list and store it in a const variable called ulEl
+3.render the leads in the unordered list using ulEl.textcontent 
+4. but you will notice it doesnt come out as a list. like dots dont come in 
+5. so we have to add <li> and </li> tags to each item in the unordered list
+6. so we will use a new property called innerHTML to add the <li> and </li> tags to each item in the unordered list but in javascript and not in html, we have to use += sign to add the <li> and </li> tags to each item in the unordered list, so that it doesnt reassign and previous output wont go
+7. there is also an alternative way to do it 
+    steps :
+    create element 
+    add text content to the element
+    append the element to the unordered list
+
+    1.const li=document.createElement("li")
+    2.li.textContent=myLeads[i]
+    3.ulEl.append(li)
+8.now for better time complexity do this:
+    create a variable listitems to hold all the html for the list items 
+    assign it to an empty string to begin with
+    render the list items inside the unorderdered list using ulEl.innerHTML
+    so instead of going to html in every ilteration, which costs more, we will store first everything and then then go to html only once to manipulate
+
+9. now call the renderLeads function in event Listener 
+  and wrap the for loop code displaying code inside the renderLeads function
+
+10. currently each time you input a lead, the render lead function is rebuiding the entire list eventhough most of the list hasnt changed ..the commented renderlead function ensures only new lead is added
+11. wrap the leaad in an anchor tag inside the <li> ...also make the link open in a new tab
+    target=_blank->t get it on nnew tab
+12. now the code gets a lot of complicated,  to reduce the complications we will use template strings 
+13. Now the problem with our extension is that once we click anywhere else..the value that we entered in the input field disappears..but we want it to persist
+    so we will have to use something called local storage to store the leads
+    steps
+    1. save a key value pair in the local storage localStorage.setItem("key","value")
+    2. get the value from the local storage localStorage.getItem("key")
+    3. remove the item from the local storage localStorage.removeItem("key")
+    4. clear the local storage localStorage.clear()
+ 14.local storage can only store strings, so we have to use JSON.stringify to convert our array into a string before storing it in the local storage and when we get the value from the local storage we have to use JSON.parse to convert it back to an array
+ 15 if the local storage returns a truthy value thn we will assign it to myLeads and call the renderLeads function to render the leads on the screen
+ 16 now we have a delete button to delete all the leads from the local storage and also clear the myLeads array and call the renderLeads function to update the UI
+17. grab hold of the delete buton in a deleteBtn variabale, listen for double clicks on the delete button, when clicked clear local storage, my leads and dom
+18. now we have a save tab button to save the current tab url to the leads list, so we will have to use the chrome.tabs API to get the current tab url and save it to the leads list
+19. grab hold of the save tab button in a variable called tabBtn, listen for clicks on the save tab button, when clicked get the current tab url using chrome.tabs.query and save it to the leads list and also save it to the local storage and call the renderLeads function to update the UI
+ -->
